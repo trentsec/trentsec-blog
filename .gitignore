@@ -1,0 +1,7 @@
+/public/
+/blog
+.env
+*.key
+*.pem
+*.asc
+!static/trent.asc

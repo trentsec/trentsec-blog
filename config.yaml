@@ -1,0 +1,10 @@
+title: "trentsec blog"
+description: "Blogging about security, privacy, and other random things."
+
+base_url: "https://trentsec.dev"
+author: "Trent DeLor"
+
+# An empty value ("") hides that icon. These are published on every page.
+email: "trent@trentsec.dev"
+linkedin: "https://linkedin.com/in/trentdelor"
+github: "https://github.com/trentsec"

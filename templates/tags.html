@@ -1,0 +1,7 @@
+{{define "content"}}
+<h1>Tags</h1>
+<ul class="tags">
+  {{range .Tags}}<li><a href="{{$.Site.BasePath}}tags/{{.Slug}}/">#{{.Name}}</a> ({{len .Posts}})</li>
+  {{else}}<li>No tags yet.</li>{{end}}
+</ul>
+{{end}}

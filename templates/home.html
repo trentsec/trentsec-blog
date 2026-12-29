@@ -1,0 +1,5 @@
+{{define "content"}}
+<h1>Posts</h1>
+{{with .Site.Description}}<p class="lede">{{.}}</p>{{end}}
+{{template "postlist" .}}
+{{end}}

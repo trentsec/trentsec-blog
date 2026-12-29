@@ -1,0 +1,19 @@
+{{define "content"}}
+<article>
+  <header class="post-header">
+    <h1>{{.Post.Title}}</h1>
+    <p class="meta"><time datetime="{{.Post.Date.Format "2006-01-02"}}">{{.Post.Date.Format "2 January 2006"}}</time>{{if .Post.Draft}} <strong class="draft">Draft</strong>{{end}}</p>
+    {{with .Post.Summary}}<p class="lede">{{.}}</p>{{end}}
+  </header>
+  <div class="prose">
+    {{.Post.Body}}
+  </div>
+  {{with .Post.Tags}}
+  <footer>
+    <ul class="tags" aria-label="Tags">
+      {{range .}}<li><a href="{{$.Site.BasePath}}tags/{{.Slug}}/">#{{.Name}}</a></li>{{end}}
+    </ul>
+  </footer>
+  {{end}}
+</article>
+{{end}}
