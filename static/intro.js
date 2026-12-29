@@ -18,13 +18,23 @@
     if (!name) return;
     var text = name.textContent;
     var chars = Array.from(text);
-    // The untyped part is hidden but still takes its space, so nothing moves.
+    // Typed text, then the cursor over the next character, then the rest, which
+    // is hidden but still takes its space. The cursor is in the normal text flow:
+    // Safari did not repaint a positioned one as the text before it grew.
     var typed = document.createElement("span");
     var caret = document.createElement("span");
     var rest = document.createElement("span");
     caret.className = "caret";
     rest.className = "rest";
-    rest.textContent = text;
+    var shown;
+    function show(n) {
+      if (n === shown) return;
+      shown = n;
+      typed.textContent = chars.slice(0, n).join("");
+      caret.textContent = chars[n];
+      rest.textContent = chars.slice(n + 1).join("");
+    }
+    show(0);
     name.textContent = "";
     name.append(typed, caret, rest);
     root.dataset.intro = "type";
@@ -36,8 +46,7 @@
       if (start === undefined) start = now;
       var n = Math.floor((now - start) / 1000 * chars.length); // 1s in all
       if (n >= chars.length) return finish("blink");
-      typed.textContent = chars.slice(0, n).join("");
-      rest.textContent = chars.slice(n).join("");
+      show(n);
       frame = requestAnimationFrame(step);
     });
 

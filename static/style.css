@@ -107,9 +107,8 @@ a:hover { text-decoration-thickness: 2px; }
 .name::after { content: "\00a0"; margin-left: 0.15ch; background: var(--accent); }
 /* data-intro is set by intro.js, on the first page opened in a tab only. */
 [data-intro="wait"] .name, [data-intro="type"] .rest, [data-intro="type"] .name::after { visibility: hidden; }
-/* The cursor while typing. It is positioned so that it takes no space. */
-.caret { position: relative; }
-.caret::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0.15ch; width: 1ch; background: var(--accent); }
+/* The cursor while typing: a block over the next character, still untyped. */
+.caret { background: var(--accent); color: transparent; }
 @media (prefers-reduced-motion: no-preference) {
   /* After typing, blinks three times, then stays solid. */
   [data-intro="blink"] .name::after { animation: blink 1s step-end 3; }
