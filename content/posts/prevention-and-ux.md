@@ -61,4 +61,4 @@ Effectively, this boils down to:
 - Try to make the secure-by-default experience feel BETTER than the normal experience.
 - If you can't do that, weigh the true risk of the thing you are preventing. If it is more crucial than defense-in-depth and eliminates that risk, torch the default experience.
 
-Thanks for reading :)
+Thanks for reading and happy new year! :)
