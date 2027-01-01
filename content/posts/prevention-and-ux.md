@@ -3,7 +3,7 @@ title: "Prevention and the Necessity of UX"
 date: 2027-01-01
 tags: [prevention, ux, secure-by-default]
 summary: "Make the right choice painfully (or painlessly) obvious."
-draft: true
+draft: false
 ---
 
 A good chunk of my job at AWS involves finding novel ways to entirely prevent certain classes of security issues. These can generally be thrown in two categorys: "soft" prevention and "hard" prevention strategies:
