@@ -257,19 +257,21 @@ func TestFooterLinks(t *testing.T) {
 		return string(s.files["404.html"]), nil
 	}
 
-	out, err := render("email: me+x@example.com\nlinkedin: https://example.com/in\ngithub: https://example.com/gh\n")
+	out, err := render("email: me+x@example.com\nlinkedin: https://example.com/in\ngithub: https://example.com/gh\n" +
+		"bluesky: https://example.com/bsky\n")
 	if err != nil {
 		t.Fatal(err)
 	}
 	last := -1
-	for _, want := range []string{`aria-label="Email"`, `aria-label="LinkedIn"`, `aria-label="GitHub"`} {
+	for _, want := range []string{`aria-label="Email"`, `aria-label="LinkedIn"`, `aria-label="GitHub"`, `aria-label="Bluesky"`} {
 		if i := strings.Index(out, want); i <= last {
 			t.Errorf("%s missing or out of order", want)
 		} else {
 			last = i
 		}
 	}
-	for _, want := range []string{`href="mailto:me&#43;x@example.com"`, `href="https://example.com/in" rel="me"`} {
+	for _, want := range []string{`href="mailto:me&#43;x@example.com"`, `href="https://example.com/in" rel="me"`,
+		`href="https://example.com/bsky" rel="me"`} {
 		if !strings.Contains(out, want) {
 			t.Errorf("output lacks %q", want)
 		}
@@ -279,7 +281,8 @@ func TestFooterLinks(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if strings.Contains(out, "mailto:") || strings.Contains(out, "LinkedIn") || !strings.Contains(out, "GitHub") {
+	if strings.Contains(out, "mailto:") || strings.Contains(out, "LinkedIn") || strings.Contains(out, "Bluesky") ||
+		!strings.Contains(out, "GitHub") {
 		t.Error("empty settings should hide only their icons")
 	}
 	out, err = render("")
@@ -289,9 +292,17 @@ func TestFooterLinks(t *testing.T) {
 	if strings.Contains(out, `class="social"`) || strings.Contains(out, "<svg") {
 		t.Error("icon list rendered with no links")
 	}
+	out, err = render("bluesky: https://example.com/me\n")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Count(out, "<svg") != 1 {
+		t.Error("bluesky alone: want exactly one icon")
+	}
 
 	for name, value := range map[string]string{
 		"email": "mailto:me@example.com", "linkedin": "http://example.com/in", "github": "example.com/gh",
+		"bluesky": "@me.bsky.social",
 	} {
 		_, err := render(name + ": \"" + value + "\"\n")
 		if err == nil || !strings.Contains(err.Error(), name+" must") {

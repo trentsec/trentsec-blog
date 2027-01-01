@@ -30,6 +30,7 @@ type Config struct {
 	Email       string `yaml:"email"` // footer icons; empty hides one
 	LinkedIn    string `yaml:"linkedin"`
 	GitHub      string `yaml:"github"`
+	Bluesky     string `yaml:"bluesky"`
 }
 
 // Site is a fully rendered site held in memory.
@@ -105,7 +106,9 @@ func loadConfig(root string) (*Site, error) {
 	if s.Email != "" && !emailPattern.MatchString(s.Email) {
 		return nil, fmt.Errorf("%s: email must be a plain address such as you@example.com", file)
 	}
-	for _, link := range []struct{ name, value string }{{"linkedin", s.LinkedIn}, {"github", s.GitHub}} {
+	for _, link := range []struct{ name, value string }{
+		{"linkedin", s.LinkedIn}, {"github", s.GitHub}, {"bluesky", s.Bluesky},
+	} {
 		if link.value == "" {
 			continue
 		}
