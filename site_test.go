@@ -171,43 +171,41 @@ func TestMarkdownOutputAndSubpath(t *testing.T) {
 	}
 }
 
-func TestAbout(t *testing.T) {
-	root := testSite(t, map[string]string{"x.md": post("A post", "2026-01-01", "")})
-	write(t, filepath.Join(root, "content", "about.md"),
-		"---\ntitle: AboutTitle\n---\nAboutBody [home](/)\n")
-	s, err := buildSite(root, false)
-	if err != nil {
-		t.Fatal(err)
-	}
-	about := string(s.files["about/index.html"])
-	if !strings.Contains(about, "AboutBody") || !strings.Contains(about, `<a href="/blog/">home</a>`) {
-		t.Errorf("about page not rendered: %s", about)
-	}
-	for name, data := range s.files {
-		if strings.HasSuffix(name, ".html") && !strings.Contains(string(data), `href="/blog/about/"`) {
-			t.Errorf("%s lacks the About link", name)
-		}
-		if name != "about/index.html" && strings.Contains(string(data), "AboutTitle") {
-			t.Errorf("about page listed in %s", name)
-		}
-	}
-}
+func TestPages(t *testing.T) {
+	for _, page := range []string{"about", "projects"} {
+		t.Run(page, func(t *testing.T) {
+			root := testSite(t, map[string]string{"x.md": post("A post", "2026-01-01", "")})
+			file, out := filepath.Join(root, "content", page+".md"), page+"/index.html"
+			s, err := buildSite(root, false)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if s.files[out] != nil || strings.Contains(string(s.files["index.html"]), page+"/") {
+				t.Errorf("page or link present without content/%s.md", page)
+			}
 
-func TestAboutMissingOrInvalid(t *testing.T) {
-	root := testSite(t, nil)
-	if err := os.MkdirAll(filepath.Join(root, "content", "posts"), 0o755); err != nil {
-		t.Fatal(err)
-	}
-	s, err := buildSite(root, false)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if s.files["about/index.html"] != nil || strings.Contains(string(s.files["index.html"]), "about/") {
-		t.Error("About page or link present without content/about.md")
-	}
-	write(t, filepath.Join(root, "content", "about.md"), "---\nsummary: x\n---\n")
-	if _, err := buildSite(root, false); err == nil || !strings.Contains(err.Error(), "about.md") {
-		t.Errorf("want error naming about.md, got %v", err)
+			write(t, file, "---\ntitle: PageTitle\n---\nPageBody [home](/)\n")
+			if s, err = buildSite(root, false); err != nil {
+				t.Fatal(err)
+			}
+			got := string(s.files[out])
+			if !strings.Contains(got, "PageBody") || !strings.Contains(got, `<a href="/blog/">home</a>`) {
+				t.Errorf("page not rendered: %s", got)
+			}
+			for name, data := range s.files {
+				if strings.HasSuffix(name, ".html") && !strings.Contains(string(data), `href="/blog/`+page+`/"`) {
+					t.Errorf("%s lacks the %s link", name, page)
+				}
+				if name != out && strings.Contains(string(data), "PageTitle") {
+					t.Errorf("page listed in %s", name)
+				}
+			}
+
+			write(t, file, "---\nsummary: x\n---\n")
+			if _, err := buildSite(root, false); err == nil || !strings.Contains(err.Error(), page+".md") {
+				t.Errorf("want error naming %s.md, got %v", page, err)
+			}
+		})
 	}
 }
 
@@ -402,6 +400,7 @@ func TestPromptTitle(t *testing.T) {
 func TestNavCurrent(t *testing.T) {
 	root := testSite(t, map[string]string{"x.md": post("A post", "2026-01-01", "tags: [linux]\n")})
 	write(t, filepath.Join(root, "content", "about.md"), "---\ntitle: About\n---\n")
+	write(t, filepath.Join(root, "content", "projects.md"), "---\ntitle: Projects\n---\n")
 	s, err := buildSite(root, false)
 	if err != nil {
 		t.Fatal(err)
@@ -413,6 +412,7 @@ func TestNavCurrent(t *testing.T) {
 		"tags/index.html":       "tags/ page",
 		"tags/linux/index.html": "tags/ true",
 		"about/index.html":      "about/ page",
+		"projects/index.html":   "projects/ page",
 		"404.html":              "",
 	} {
 		var got []string

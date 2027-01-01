@@ -269,8 +269,9 @@ th { border-bottom-width: 2px; }
   body { font-size: 1.0625rem; }
   h1 { font-size: 1.45rem; }
   main { padding: 1.75rem 0; }
-  .header-tools { width: 100%; justify-content: space-between; column-gap: 0.5rem; }
-  /* Tighter, so the nav and theme switch share a line at 320px. */
-  nav { gap: 0; margin: 0 -0.75ch; }
+  /* The theme switch sits beside the title, and the nav has the line below. */
+  .header-tools { display: contents; }
+  /* Tighter, so the nav fits on one line at 320px. */
+  nav { order: 1; flex-basis: 100%; gap: 0; margin: 0 -0.75ch; }
   nav a { padding-inline: 0.75ch; }
 }

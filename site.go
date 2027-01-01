@@ -36,10 +36,11 @@ type Config struct {
 // Site is a fully rendered site held in memory.
 type Site struct {
 	Config
-	BasePath string            // path part of base_url, always ending in "/"
-	HasAbout bool              // content/about.md exists
-	Prompt   string            // title as shown in the header, after "~/"
-	files    map[string][]byte // output path -> content
+	BasePath    string            // path part of base_url, always ending in "/"
+	HasAbout    bool              // content/about.md exists
+	HasProjects bool              // content/projects.md exists
+	Prompt      string            // title as shown in the header, after "~/"
+	files       map[string][]byte // output path -> content
 }
 
 type page struct {
@@ -53,8 +54,8 @@ type page struct {
 	path        string // output path, which decides the current nav section
 }
 
-// Current is the aria-current value for a nav section ("posts", "tags" or
-// "about"): "page" on its own page, "true" below it, otherwise empty.
+// Current is the aria-current value for a nav section ("posts", "projects",
+// "about" or "tags"): "page" on its own page, "true" below it, otherwise empty.
 func (p page) Current(section string) string {
 	index := section + "/index.html"
 	if section == "posts" {
@@ -139,11 +140,16 @@ func buildSite(root string, drafts bool) (*Site, error) {
 		posts = slices.DeleteFunc(posts, func(p *Post) bool { return p.Draft })
 	}
 	tags := buildTags(posts)
-	about, err := loadAbout(root, s.BasePath)
+	about, err := loadPage(root, s.BasePath, "about")
 	if err != nil {
 		return nil, err
 	}
-	s.HasAbout = about != nil // set before rendering: every page has the nav
+	projects, err := loadPage(root, s.BasePath, "projects")
+	if err != nil {
+		return nil, err
+	}
+	// Set before rendering: every page has the nav.
+	s.HasAbout, s.HasProjects = about != nil, projects != nil
 
 	render := func(out, name string, data page) error {
 		t, err := template.ParseFiles(
@@ -173,8 +179,11 @@ func buildSite(root string, drafts bool) (*Site, error) {
 	if err != nil {
 		return nil, err
 	}
-	if about != nil {
-		err := render("about/index.html", "about.html", page{Title: about.Title, Description: about.Summary, Post: about})
+	for name, p := range map[string]*Post{"about": about, "projects": projects} {
+		if p == nil {
+			continue
+		}
+		err := render(name+"/index.html", "page.html", page{Title: p.Title, Description: p.Summary, Post: p})
 		if err != nil {
 			return nil, err
 		}

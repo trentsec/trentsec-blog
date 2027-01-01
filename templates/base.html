@@ -19,6 +19,7 @@
     <div class="header-tools">
       <nav aria-label="Main">
         <a href="{{.Site.BasePath}}"{{with .Current "posts"}} aria-current="{{.}}"{{end}}>Posts</a>
+        {{if .Site.HasProjects}}<a href="{{.Site.BasePath}}projects/"{{with .Current "projects"}} aria-current="{{.}}"{{end}}>Projects</a>{{end}}
         {{if .Site.HasAbout}}<a href="{{.Site.BasePath}}about/"{{with .Current "about"}} aria-current="{{.}}"{{end}}>About</a>{{end}}
         <a href="{{.Site.BasePath}}tags/"{{with .Current "tags"}} aria-current="{{.}}"{{end}}>Tags</a>
         <a href="{{.Site.BasePath}}feed.xml">RSS</a>

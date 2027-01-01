@@ -149,9 +149,10 @@ func parsePost(md goldmark.Markdown, src []byte) (*Post, error) {
 	return p, err
 }
 
-// loadAbout reads content/about.md. It returns nil if there is no such file.
-func loadAbout(root, basePath string) (*Post, error) {
-	file := filepath.Join(root, "content", "about.md")
+// loadPage reads content/<name>.md, a page outside the post list such as "about".
+// It returns nil if there is no such file.
+func loadPage(root, basePath, name string) (*Post, error) {
+	file := filepath.Join(root, "content", name+".md")
 	src, err := os.ReadFile(file)
 	if errors.Is(err, os.ErrNotExist) {
 		return nil, nil
