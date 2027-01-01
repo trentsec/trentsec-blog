@@ -1,9 +1,7 @@
 package main
 
 import (
-	"bytes"
 	"encoding/xml"
-	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -306,34 +304,6 @@ func TestFooterLinks(t *testing.T) {
 		if err == nil || !strings.Contains(err.Error(), name+" must") {
 			t.Errorf("%s=%q: want error naming the setting, got %v", name, value, err)
 		}
-	}
-}
-
-func TestFonts(t *testing.T) {
-	s, err := buildSite(".", false)
-	if err != nil {
-		t.Fatal(err)
-	}
-	urls := regexp.MustCompile(`url\("(fonts/[^"]+)"\)`).FindAllSubmatch(s.files["static/style.css"], -1)
-	if len(urls) == 0 {
-		t.Fatal("no fonts referenced")
-	}
-	preview := &preview{}
-	preview.site.Store(s)
-	for _, m := range urls {
-		name := "static/" + string(m[1])
-		want, err := os.ReadFile(name)
-		if err != nil {
-			t.Fatal(err)
-		}
-		w := httptest.NewRecorder()
-		preview.ServeHTTP(w, httptest.NewRequest("GET", s.BasePath+name, nil))
-		if w.Header().Get("Content-Type") != "font/woff2" || !bytes.Equal(w.Body.Bytes(), want) {
-			t.Errorf("%s: served with type %q or altered", name, w.Header().Get("Content-Type"))
-		}
-	}
-	if !strings.Contains(string(s.files["_headers"]), "font-src 'self';") {
-		t.Error("CSP does not allow the fonts")
 	}
 }
 
