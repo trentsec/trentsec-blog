@@ -27,7 +27,6 @@ type Config struct {
 	Title       string `yaml:"title"`
 	Description string `yaml:"description"`
 	BaseURL     string `yaml:"base_url"`
-	Author      string `yaml:"author"`
 	Email       string `yaml:"email"` // footer icons; empty hides one
 	LinkedIn    string `yaml:"linkedin"`
 	GitHub      string `yaml:"github"`

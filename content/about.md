@@ -13,14 +13,17 @@ I've previously worked at MITRE on a variety of software engineering and securit
 
 ## Blogging
 
-I feel like my career has hit an "interesting enough" milestone to blog about, so I'm going to try that out :)
+I feel like my career has hit an "interesting enough" milestone to blog about, so I'm going to try that out and aim to write a blog a month :)
 
 I have interest in anything cybersecurity (esp application/platform security) and privacy related. Some other tech projects that are completely unrelated to the security/privacy field will surely find their way in future blogs, too.
 
 
 ## Contact
 
-You can contact me at [trent@trentsec.dev](mailto:trent@trentsec.dev). Feel free to [download my public key](/static/trent.asc) if you're interested in using it. Its fingerprint is:
+You can contact me at [trent@trentsec.dev](mailto:trent@trentsec.dev).
 
-`B333 FA4E 5CBF D002 4860  80F4 3307 4739 4B9F F8CD`
+PGP: [Public Key](/static/trent.asc)
+Fingerprint: `B333 FA4E 5CBF D002 4860  80F4 3307 4739 4B9F F8CD`
+
+
 

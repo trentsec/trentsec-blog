@@ -18,7 +18,7 @@ go test ./...
 change; refresh the browser to see it. If a rebuild fails, the error is printed
 and the last good build stays up. Use `-addr 127.0.0.1:9000` for another port.
 
-Before deploying, edit `config.yaml` (title, description, base URL, author).
+Before deploying, edit `config.yaml` (title, description, base URL).
 
 
 ## Writing a post
